@@ -1,909 +1,1208 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CalmaMente</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    body {
-      background: #f4f1e9;
-      color: #4c5144;
-    }
-
-    .page {
-      width: 100%;
-      min-height: 100vh;
-    }
-
-    header {
-      height: 72px;
-      background: #f4f1e9;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 7%;
-      border-bottom: 1px solid #e3dfd2;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: Georgia, serif;
-      font-size: 20px;
-      color: #68745b;
-      font-weight: bold;
-    }
-
-    .logo span {
-      font-size: 22px;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-      align-items: center;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #55594f;
-      font-size: 12px;
-    }
-
-    nav a:hover {
-      color: #68745b;
-    }
-
-    .login {
-      border: 1px solid #68745b;
-      border-radius: 20px;
-      padding: 9px 16px;
-      color: #68745b;
-      background: transparent;
-      cursor: pointer;
-    }
-
-
-    .hero {
-      width: 86%;
-      margin: 0 auto;
-      min-height: 275px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-text {
-      width: 55%;
-      z-index: 2;
-    }
-
-    .hero-text h1 {
-      font-family: Georgia, serif;
-      font-size: 38px;
-      font-weight: normal;
-      color: #59634f;
-      margin-bottom: 12px;
-    }
-
-    .heart {
-      color: #d47b5c;
-      font-size: 25px;
-    }
-
-    .hero-text p {
-      font-size: 12px;
-      line-height: 1.7;
-      color: #77796f;
-      max-width: 500px;
-    }
-
-    .hero-decoration {
-      width: 300px;
-      height: 210px;
-      position: relative;
-    }
-
-    .blob {
-      position: absolute;
-      width: 210px;
-      height: 150px;
-      background: #d9d1b8;
-      border-radius: 50% 35% 50% 40%;
-      right: 20px;
-      top: 20px;
-    }
-
-    .plant {
-      position: absolute;
-      right: 85px;
-      top: 15px;
-      font-size: 70px;
-      transform: rotate(-10deg);
-      z-index: 2;
-    }
-
-    .speech {
-      position: absolute;
-      right: 55px;
-      top: 95px;
-      width: 90px;
-      height: 55px;
-      background: #d17d5c;
-      border-radius: 50%;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 18px;
-      z-index: 3;
-    }
-
-    .content {
-      width: 86%;
-      margin: 0 auto;
-    }
-
-    .top-area {
-      display: grid;
-      grid-template-columns: 1fr 270px;
-      gap: 22px;
-    }
-
-    .search-area {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .search {
-      flex: 1;
-      background: white;
-      border: 1px solid #dedbd0;
-      border-radius: 20px;
-      height: 40px;
-      padding: 0 16px;
-      color: #777;
-      outline: none;
-      font-size: 12px;
-    }
-
-    .filter {
-      background: white;
-      border: 1px solid #dedbd0;
-      border-radius: 20px;
-      padding: 0 17px;
-      color: #777;
-      cursor: pointer;
-    }
-
-    /* BUTTON */
-
-    .green-button {
-      border: none;
-      background: #68745b;
-      color: white;
-      border-radius: 20px;
-      padding: 10px 18px;
-      cursor: pointer;
-      font-size: 11px;
-      transition: .2s;
-    }
-
-    .green-button:hover {
-      background: #566149;
-      transform: translateY(-1px);
-    }
-
-
-    .questions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .question {
-      min-height: 72px;
-      background: white;
-      border-radius: 10px;
-      border: 1px solid #e4e0d5;
-      display: flex;
-      align-items: center;
-      padding: 10px;
-      gap: 13px;
-    }
-
-    .question-icon {
-      min-width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 18px;
-      background: #d9dfc9;
-    }
-
-    .question:nth-child(2) .question-icon {
-      background: #d7d9c4;
-    }
-
-    .question:nth-child(3) .question-icon {
-      background: #d67e5b;
-    }
-
-    .question:nth-child(4) .question-icon {
-      background: #b7bd8e;
-    }
-
-    .question-content {
-      flex: 1;
-    }
-
-    .question-content h3 {
-      font-size: 12px;
-      color: #52594b;
-      margin-bottom: 5px;
-    }
-
-    .question-content p {
-      font-size: 9px;
-      line-height: 1.5;
-      color: #8a8b82;
-    }
-
-    .question-actions {
-      display: flex;
-      gap: 8px;
-      color: #85887d;
-      font-size: 12px;
-    }
-
-
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    .side-card {
-      background: white;
-      border: 1px solid #e3dfd3;
-      border-radius: 10px;
-      padding: 15px;
-    }
-
-    .side-card h2 {
-      font-family: Georgia, serif;
-      font-size: 16px;
-      color: #59634f;
-      margin-bottom: 8px;
-    }
-
-    .side-card p {
-      font-size: 9px;
-      line-height: 1.5;
-      color: #85867e;
-      margin-bottom: 12px;
-    }
-
-    .side-card label {
-      display: block;
-      font-size: 10px;
-      margin: 9px 0 4px;
-      color: #66695e;
-    }
-
-    select,
-    .side-input {
-      width: 100%;
-      height: 29px;
-      border: 1px solid #ddd9ce;
-      border-radius: 6px;
-      background: #faf9f5;
-      padding: 0 8px;
-      font-size: 9px;
-      color: #777;
-    }
-
-    .side-card .green-button {
-      width: 100%;
-      margin-top: 10px;
-    }
-
-
-    .bottom-section {
-      margin: 25px 0;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .bottom-card {
-      background: white;
-      border-radius: 12px;
-      border: 1px solid #e2ded2;
-      padding: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 95px;
-    }
-
-    .bottom-card h2 {
-      font-family: Georgia, serif;
-      font-size: 15px;
-      color: #5b654f;
-      margin-bottom: 6px;
-    }
-
-    .bottom-card p {
-      font-size: 9px;
-      color: #85867d;
-      max-width: 300px;
-      line-height: 1.5;
-    }
-
-    .bottom-icon {
-      font-size: 45px;
-      margin-left: 15px;
-    }
-
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      margin: 20px 0 30px;
-    }
-
-    .feature {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .feature-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #d9dfca;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 17px;
-    }
-
-    .feature h3 {
-      font-size: 10px;
-      color: #5e6556;
-      margin-bottom: 3px;
-    }
-
-    .feature p {
-      font-size: 8px;
-      color: #8b8d84;
-    }
-
-
-    footer {
-      background: #657258;
-      color: white;
-      min-height: 80px;
-      padding: 18px 7%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-logo {
-      font-family: Georgia, serif;
-      font-size: 15px;
-    }
-
-    footer p {
-      font-size: 8px;
-      opacity: .8;
-      margin-top: 5px;
-    }
-
-    .footer-links {
-      display: flex;
-      gap: 22px;
-      font-size: 9px;
-    }
-
-    .social {
-      display: flex;
-      gap: 8px;
-    }
-
-    .social span {
-      width: 25px;
-      height: 25px;
-      border: 1px solid rgba(255,255,255,.5);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-    }
-
-
-    @media (max-width: 800px) {
-
-      header {
-        padding: 0 4%;
-      }
-
-      nav {
-        gap: 10px;
-      }
-
-      nav a {
-        display: none;
-      }
-
-      .hero,
-      .content {
-        width: 92%;
-      }
-
-      .hero-text {
-        width: 100%;
-      }
-
-      .hero-text h1 {
-        font-size: 30px;
-      }
-
-      .hero-decoration {
-        display: none;
-      }
-
-      .top-area {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-      }
-
-      .bottom-section {
-        grid-template-columns: 1fr;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-      }
-    }
-
-    @media (max-width: 500px) {
-
-      .sidebar {
-        grid-template-columns: 1fr;
-      }
-
-      .search-area {
-        flex-direction: column;
-      }
-
-      .filter {
-        height: 38px;
-      }
-
-      .question {
-        align-items: flex-start;
-      }
-
-      .question-actions {
-        display: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <title>CalmaMente - Mensagens e Apoio</title>
 </head>
 
 <body>
 
-  <div class="page">
+<header>
 
-    <!-- HEADER -->
-    <header>
-      <div class="logo">
-        <span>🌿</span>
-        CalmaMente
-      </div>
+    <img src="https://i.imgur.com/TB4cMJi.png" alt="Logo CalmaMente" onclick="inicio()" style="cursor: pointer;">
 
-      <nav>
-        <a href="#">Início</a>
-        <a href="#">Trilhas</a>
-        <a href="#">Diário</a>
-        <a href="#">Comunidade</a>
-        <a href="#">Sobre</a>
-        <button class="login" onclick="entrar()">♡ Minha conta</button>
-      </nav>
-    </header>
+    <nav>
+        <button onclick="inicio()">Início</button>
+        <button onclick="mensagens()" class="ativo">Mensagens</button>
+        <button onclick="apoio()">Apoio</button>
+        <button onclick="Sobre()">Sobre</button>
+        <button onclick="apoio()" class="ajuda">Preciso de ajuda ♡</button>
+        <button onclick="login()" class="login">☺</button>
+    </nav>
 
+</header>
 
-    <!-- HERO -->
-    <section class="hero">
+<section class="topo-comunidade">
 
-      <div class="hero-text">
-        <h1>
-          Você não está sozinho.
-          <span class="heart">♡</span>
-        </h1>
-
+    <div class="topo-texto">
+        <h1>Você não está sozinho. <span>♡</span></h1>
         <p>
-          Aqui, cada conversa pode ser um pequeno passo para
-          entender melhor seus sentimentos, cuidar de si mesmo
-          e encontrar um pouco mais de calma. Que bom ter você aqui.
+            Aqui, cada conversa pode ser um pequeno passo para entender melhor seus sentimentos,
+            cuidar de si mesmo e encontrar um pouco mais de calma. Que bom ter você aqui.
         </p>
-      </div>
+    </div>
 
-      <div class="hero-decoration">
-        <div class="blob"></div>
-        <div class="plant">🌿</div>
-        <div class="speech">•••</div>
-      </div>
+    <div class="topo-ilustracao">
+        <div class="bolha-organica">
+            <span class="ramo">🌿</span>
+            <div class="balao-conversa">•••</div>
+        </div>
+    </div>
 
-    </section>
+</section>
 
+<main class="conteudo-principal">
 
-    <!-- CONTENT -->
-    <main class="content">
+    <div class="coluna-esquerda">
 
-      <div class="top-area">
+        <div class="barra-acoes">
+            <div class="campo-busca">
+                <span>🔍</span>
+                <input type="text" id="input-busca" onkeyup="filtrarPosts()" placeholder="Buscar por sentimentos ou assuntos...">
+            </div>
 
-        <!-- ESQUERDA -->
-        <section>
+            <button class="btn-filtros" onclick="alternarFiltros()">☰ Filtros</button>
 
-          <div class="search-area">
-            <input
-              type="text"
-              class="search"
-              id="searchInput"
-              placeholder="🔍 Buscar por sentimentos ou assuntos..."
-              onkeyup="buscar()"
-            >
+            <button class="btn-compartilhar" onclick="abrirModalNovoPost()">+ Compartilhar minha experiência</button>
+        </div>
 
-            <button class="filter">☰ Filtros</button>
+        <div id="painel-filtros" class="painel-filtros oculto">
+            <button class="tag-filtro selecionada" onclick="filtrarPorCategoria('todos', this)">Todos</button>
+            <button class="tag-filtro" onclick="filtrarPorCategoria('ansiedade', this)">Ansiedade</button>
+            <button class="tag-filtro" onclick="filtrarPorCategoria('autocuidado', this)">Autocuidado</button>
+            <button class="tag-filtro" onclick="filtrarPorCategoria('apoio', this)">Pedir ajuda</button>
+        </div>
 
-            <button class="green-button" onclick="novaReflexao()">
-              + Compartilhar minha experiência
-            </button>
-          </div>
+        <div id="lista-posts" class="lista-posts">
+            <!-- Os posts são carregados e atualizados via JavaScript -->
+        </div>
 
+        <div class="cards-inferiores">
 
-          <div class="questions" id="questions">
+            <div class="card-chamada">
+                <div class="chamada-info">
+                    <h3>Seja responsável por cuidar de você.</h3>
+                    <p>Pequenos hábitos podem fazer parte de uma rotina mais leve e saudável.</p>
+                    <button onclick="inicio()">Conhecer minha rotina</button>
+                </div>
+                <div class="chamada-icone">🌱</div>
+            </div>
 
-            <article class="question">
-              <div class="question-icon">🌳</div>
-
-              <div class="question-content">
-                <h3>
-                  Como saber se estou passando por uma fase difícil?
-                </h3>
-
-                <p>
-                  Às vezes é difícil entender o que estamos sentindo.
-                  Veja algumas formas de reconhecer esses sinais.
-                </p>
-              </div>
-
-              <div class="question-actions">
-                ♡　💬
-              </div>
-            </article>
-
-
-            <article class="question">
-              <div class="question-icon">🌿</div>
-
-              <div class="question-content">
-                <h3>
-                  O que fazer quando a cabeça fica acelerada?
-                </h3>
-
-                <p>
-                  Pequenas pausas e algumas técnicas podem ajudar
-                  a organizar os pensamentos.
-                </p>
-              </div>
-
-              <div class="question-actions">
-                ♡　💬
-              </div>
-            </article>
-
-
-            <article class="question">
-              <div class="question-icon">☀</div>
-
-              <div class="question-content">
-                <h3>
-                  Atualmente eu preciso de ajuda mas tenho medo...
-                </h3>
-
-                <p>
-                  Pedir ajuda é um ato de coragem. Você não precisa
-                  passar por tudo sozinho.
-                </p>
-              </div>
-
-              <div class="question-actions">
-                ♡　💬
-              </div>
-            </article>
-
-
-            <article class="question">
-              <div class="question-icon">♡</div>
-
-              <div class="question-content">
-                <h3>
-                  Quando pedir ajuda profissional?
-                </h3>
-
-                <p>
-                  Conheça alguns sinais que podem indicar que conversar
-                  com um profissional seria importante.
-                </p>
-              </div>
-
-              <div class="question-actions">
-                ♡　💬
-              </div>
-            </article>
-
-          </div>
-
-        </section>
-
-
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-
-          <div class="side-card">
-
-            <h2>Leituras para você</h2>
-
-            <p>
-              Conteúdos selecionados para ajudar você
-              a entender melhor seus sentimentos.
-            </p>
-
-            <label>Escolha um assunto</label>
-
-            <select>
-              <option>Ansiedade</option>
-              <option>Estresse</option>
-              <option>Autoestima</option>
-              <option>Relacionamentos</option>
-              <option>Estudos</option>
-            </select>
-
-            <label>Como você está hoje?</label>
-
-            <select>
-              <option>Quero entender melhor</option>
-              <option>Estou preocupado(a)</option>
-              <option>Estou tranquilo(a)</option>
-              <option>Estou triste</option>
-            </select>
-
-            <button class="green-button" onclick="lerConteudo()">
-              Encontrar conteúdos
-            </button>
-
-          </div>
-
-
-          <div class="side-card">
-
-            <h2>Precisa conversar agora?</h2>
-
-            <p>
-              Encontre informações e formas seguras
-              de buscar ajuda quando precisar.
-            </p>
-
-            <button class="green-button" onclick="ajuda()">
-              Encontrar ajuda
-            </button>
-
-          </div>
-
-        </aside>
-
-      </div>
-
-
-      <!-- BOTTOM CARDS -->
-      <section class="bottom-section">
-
-        <div class="bottom-card">
-
-          <div>
-            <h2>Seja responsável por cuidar de você.</h2>
-
-            <p>
-              Pequenos hábitos podem fazer parte de uma rotina
-              mais leve e saudável.
-            </p>
-
-            <br>
-
-            <button class="green-button" onclick="rotina()">
-              Conhecer minha rotina
-            </button>
-          </div>
-
-          <div class="bottom-icon">🌱</div>
+            <div class="card-chamada">
+                <div class="chamada-info">
+                    <h3>Um espaço para você.</h3>
+                    <p>Escreva, reflita e acompanhe seus sentimentos ao longo do tempo.</p>
+                    <button onclick="abrirModalNovoPost()">Escrever agora</button>
+                </div>
+                <div class="chamada-icone">📖</div>
+            </div>
 
         </div>
 
+    </div>
 
-        <div class="bottom-card">
+    <aside class="coluna-direita">
 
-          <div>
-            <h2>Um espaço para você.</h2>
+        <div class="box-lateral">
+            <h3>Leituras para você</h3>
+            <p>Conteúdos selecionados para ajudar você a entender melhor seus sentimentos.</p>
 
-            <p>
-              Escreva, reflita e acompanhe seus sentimentos
-              ao longo do tempo.
-            </p>
+            <label for="select-assunto">Escolha um assunto</label>
+            <select id="select-assunto">
+                <option value="ansiedade">Ansiedade</option>
+                <option value="autocuidado">Cabeça acelerada / Pausa</option>
+                <option value="apoio">Pedir ajuda</option>
+            </select>
 
-            <br>
+            <label for="select-estado">Como você está hoje?</label>
+            <select id="select-estado">
+                <option value="entender">Quero entender melhor</option>
+                <option value="acalmar">Preciso me acalmar</option>
+                <option value="conversar">Quero desabafar</option>
+            </select>
 
-            <button class="green-button" onclick="diario()">
-              Abrir meu diário
-            </button>
-          </div>
-
-          <div class="bottom-icon">📖</div>
-
+            <button class="btn-lateral" onclick="recomendarConteudo()">Encontrar conteúdos</button>
+            <p id="feedback-leitura" class="feedback-leitura"></p>
         </div>
 
-      </section>
+        <div class="box-lateral">
+            <h3>Precisa conversar agora?</h3>
+            <p>Encontre informações e formas seguras de buscar ajuda quando precisar.</p>
 
+            <button class="btn-lateral" onclick="apoio()">Encontrar ajuda</button>
+        </div>
 
-      <!-- FEATURES -->
-      <section class="features">
+    </aside>
 
-        <div class="feature">
+</main>
 
-          <div class="feature-icon">♡</div>
+<section class="pilares">
 
-          <div>
-            <h3>ESPAÇO SEGURO</h3>
+    <div class="pilar">
+        <div class="icone-pilar">♡</div>
+        <div>
+            <h4>ESPAÇO SEGURO</h4>
             <p>Um ambiente acolhedor para suas reflexões.</p>
-          </div>
-
         </div>
+    </div>
 
-
-        <div class="feature">
-
-          <div class="feature-icon">☀</div>
-
-          <div>
-            <h3>AUTOCUIDADO</h3>
+    <div class="pilar">
+        <div class="icone-pilar">❋</div>
+        <div>
+            <h4>AUTOCUIDADO</h4>
             <p>Ferramentas para ajudar na sua rotina.</p>
-          </div>
-
         </div>
+    </div>
 
-
-        <div class="feature">
-
-          <div class="feature-icon">📖</div>
-
-          <div>
-            <h3>INFORMAÇÃO</h3>
+    <div class="pilar">
+        <div class="icone-pilar">📖</div>
+        <div>
+            <h4>INFORMAÇÃO</h4>
             <p>Conteúdos simples para você aprender.</p>
-          </div>
+        </div>
+    </div>
 
+</section>
+
+<footer>
+
+    <h2>CalmaMente 🌿</h2>
+
+    <p>
+        Você não precisa enfrentar tudo sozinho.
+    </p>
+
+    <div class="footer-links">
+        <a href="inicio.html">Início</a>
+        <a href="paginadeapoio.html">Apoio</a>
+        <a href="postagens.html">Mensagens</a>
+        <a href="paginasobre.html">Sobre</a>
+    </div>
+
+    <p class="direitos">
+        © 2026 CalmaMente - Todos os direitos reservados.
+    </p>
+
+</footer>
+
+<!-- Modal para criar nova publicação -->
+<div id="modal-novo-post" class="modal-fundo oculto">
+    <div class="modal-caixa">
+        <div class="modal-topo">
+            <h3>Compartilhar minha experiência 🌿</h3>
+            <button class="fechar-modal" onclick="fecharModalNovoPost()">✕</button>
         </div>
 
-      </section>
+        <label>Categoria</label>
+        <select id="novo-post-categoria">
+            <option value="ansiedade">Ansiedade</option>
+            <option value="autocuidado">Autocuidado</option>
+            <option value="apoio">Pedir ajuda</option>
+        </select>
 
-    </main>
+        <label>Título ou resumo do que você sente</label>
+        <input type="text" id="novo-post-titulo" placeholder="Ex: Hoje consegui respirar fundo antes de dormir...">
 
+        <label>Seu relato</label>
+        <textarea id="novo-post-texto" rows="4" placeholder="Escreva aqui com calma. Este é um espaço acolhedor..."></textarea>
 
-    <!-- FOOTER -->
-    <footer>
+        <div class="modal-botoes">
+            <button class="btn-cancelar" onclick="fecharModalNovoPost()">Cancelar</button>
+            <button class="btn-publicar" onclick="adicionarNovoPost()">Publicar mensagem</button>
+        </div>
+    </div>
+</div>
 
-      <div>
-        <div class="footer-logo">🌿 CalmaMente</div>
-        <p>Um espaço para cuidar da mente e do coração.</p>
-      </div>
-
-      <div class="footer-links">
-        <span>Privacidade</span>
-        <span>Termos</span>
-        <span>Contato</span>
-      </div>
-
-      <div class="social">
-        <span>◎</span>
-        <span>f</span>
-        <span>♪</span>
-      </div>
-
-    </footer>
-
-  </div>
-
-
-  <script>
-
-    function entrar() {
-      window.location.href = "login.html";
+<script>
+    // Navegação idêntica à página inicial
+    function inicio() {
+        window.location.href = "inicio.html";
+    }
+    function mensagens() {
+        window.location.href = "postagens.html";
+    }
+    function login() {
+        window.location.href = "login.html";
+    }
+    function apoio() {
+        window.location.href = "paginadeapoio.html";
+    }
+    function Sobre() {
+        window.location.href = "paginasobre.html";
     }
 
-    function novaReflexao() {
-      alert("Área para compartilhar sua experiência.");
-    }
+    // Dados iniciais das mensagens e comentários
+    let posts = [
+        {
+            id: 1,
+            categoria: "ansiedade",
+            icone: "🌳",
+            corIcone: "verde-claro",
+            titulo: "Como saber se estou passando por uma fase difícil?",
+            subtitulo: "Às vezes é difícil entender o que estamos sentindo. Veja algumas formas de reconhecer esses sinais.",
+            conteudoCompleto: "Cansaço constante mesmo após dormir, falta de vontade de fazer coisas que antes traziam alegria e irritabilidade são sinais comuns de sobrecarga emocional. Reconhecer isso sem culpa já é o primeiro passo para melhorar.",
+            curtidas: 14,
+            curtido: false,
+            aberto: false,
+            comentarios: [
+                { autor: "Marina S.", texto: "Ler isso me ajudou muito hoje. Achava que era só preguiça, mas estou realmente esgotada." },
+                { autor: "Lucas M.", texto: "Respirar fundo e respeitar meu tempo tem feito diferença." }
+            ]
+        },
+        {
+            id: 2,
+            categoria: "autocuidado",
+            icone: "🌿",
+            corIcone: "verde-oliva",
+            titulo: "O que fazer quando a cabeça fica acelerada?",
+            subtitulo: "Pequenas pausas e algumas técnicas podem ajudar a organizar os pensamentos.",
+            conteudoCompleto: "Quando muitos pensamentos surgem ao mesmo tempo, tente a técnica 5-4-3-2-1: observe 5 coisas ao seu redor, toque em 4 objetos, ouça 3 sons, sinta 2 cheiros e 1 sabor. Isso traz sua mente de volta para o presente.",
+            curtidas: 21,
+            curtido: false,
+            aberto: false,
+            comentarios: [
+                { autor: "Ana Clara", texto: "Uso a técnica 5-4-3-2-1 antes de provas e sempre me acalma!" }
+            ]
+        },
+        {
+            id: 3,
+            categoria: "apoio",
+            icone: "☀",
+            corIcone: "terracota",
+            titulo: "Atualmente eu preciso de ajuda mas tenho medo...",
+            subtitulo: "Pedir ajuda é um ato de coragem. Você não precisa passar por tudo sozinho.",
+            conteudoCompleto: "É normal sentir receio de não ser compreendido ao falar sobre sentimentos. Comece conversando com alguém em quem você confia ou anotando no papel o que gostaria de dizer antes da conversa.",
+            curtidas: 32,
+            curtido: false,
+            aberto: false,
+            comentarios: [
+                { autor: "Pedro H.", texto: "Eu também tinha muito medo, mas quando conversei com minha família senti um alívio enorme." },
+                { autor: "Apoio CalmaMente", texto: "Estamos aqui com você. Dê um passo de cada vez no seu tempo 💚" }
+            ]
+        },
+        {
+            id: 4,
+            categoria: "apoio",
+            icone: "♡",
+            corIcone: "verde-suave",
+            titulo: "Quando pedir ajuda profissional?",
+            subtitulo: "Conheça alguns sinais que podem indicar que conversar com um profissional seria importante.",
+            conteudoCompleto: "Quando a angústia, o medo ou a tristeza começam a atrapalhar seu sono, seus estudos, seu trabalho ou seus relacionamentos por várias semanas, procurar um psicólogo é o caminho mais seguro e acolhedor.",
+            curtidas: 19,
+            curtido: false,
+            aberto: false,
+            comentarios: []
+        }
+    ];
 
-    function lerConteudo() {
-      alert("Buscando conteúdos para você...");
-    }
+    let categoriaAtual = "todos";
 
-    function ajuda() {
-      alert("Aqui você poderá encontrar formas de buscar ajuda.");
-    }
+    function renderizarPosts() {
+        const container = document.getElementById("lista-posts");
+        const termoBusca = document.getElementById("input-busca").value.toLowerCase();
 
-    function rotina() {
-      alert("Abrindo sua rotina de autocuidado...");
-    }
+        container.innerHTML = "";
 
-    function diario() {
-      alert("Abrindo seu diário...");
-    }
+        const postsFiltrados = posts.filter(post => {
+            const bateCategoria = categoriaAtual === "todos" || post.categoria === categoriaAtual;
+            const bateBusca =
+                post.titulo.toLowerCase().includes(termoBusca) ||
+                post.subtitulo.toLowerCase().includes(termoBusca) ||
+                post.conteudoCompleto.toLowerCase().includes(termoBusca);
+            return bateCategoria && bateBusca;
+        });
 
-    function buscar() {
-
-      const input = document
-        .getElementById("searchInput")
-        .value
-        .toLowerCase();
-
-      const perguntas = document.querySelectorAll(".question");
-
-      perguntas.forEach(function(pergunta) {
-
-        const texto = pergunta.innerText.toLowerCase();
-
-        if (texto.includes(input)) {
-          pergunta.style.display = "flex";
-        } else {
-          pergunta.style.display = "none";
+        if (postsFiltrados.length === 0) {
+            container.innerHTML = `
+                <div class="aviso-vazio">
+                    Nenhuma mensagem encontrada para essa busca. Que tal compartilhar a sua experiência? 🌿
+                </div>
+            `;
+            return;
         }
 
-      });
+        postsFiltrados.forEach(post => {
+            const card = document.createElement("div");
+            card.className = "card-post";
 
+            const listaComentariosHTML = post.comentarios.length > 0
+                ? post.comentarios.map(c => `
+                    <div class="item-comentario">
+                        <strong>${c.autor}</strong>
+                        <p>${c.texto}</p>
+                    </div>
+                `).join("")
+                : `<p class="sem-comentarios">Ainda não há comentários. Seja a primeira pessoa a deixar uma palavra de apoio ♡</p>`;
+
+            card.innerHTML = `
+                <div class="post-cabecalho" onclick="alternarDetalhes(${post.id})">
+                    <div class="post-esquerda">
+                        <div class="icone-post ${post.corIcone}">
+                            ${post.icone}
+                        </div>
+                        <div class="post-textos">
+                            <h3>${post.titulo}</h3>
+                            <p>${post.subtitulo}</p>
+                        </div>
+                    </div>
+
+                    <div class="post-acoes" onclick="event.stopPropagation()">
+                        <button class="btn-acao ${post.curtido ? 'curtido' : ''}" onclick="curtirPost(${post.id})" title="Apoiar">
+                            ${post.curtido ? '♥' : '♡'} <span>${post.curtidas}</span>
+                        </button>
+                        <button class="btn-acao" onclick="alternarDetalhes(${post.id})" title="Ver e comentar">
+                            💬 <span>${post.comentarios.length}</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="post-expandido ${post.aberto ? '' : 'oculto'}">
+                    <div class="post-conteudo-completo">
+                        <p>${post.conteudoCompleto}</p>
+                    </div>
+
+                    <div class="area-comentarios">
+                        <h4>Comentários e palavras de apoio (${post.comentarios.length})</h4>
+                        <div class="lista-comentarios">
+                            ${listaComentariosHTML}
+                        </div>
+
+                        <div class="form-comentario">
+                            <input type="text" id="nome-coment-${post.id}" placeholder="Seu nome (opcional)" class="input-nome-coment">
+                            <input type="text" id="texto-coment-${post.id}" placeholder="Escreva uma mensagem acolhedora..." class="input-texto-coment" onkeypress="if(event.key==='Enter') enviarComentario(${post.id})">
+                            <button onclick="enviarComentario(${post.id})">Enviar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(card);
+        });
     }
 
-  </script>
+    function alternarDetalhes(id) {
+        const post = posts.find(p => p.id === id);
+        if (post) {
+            post.aberto = !post.aberto;
+            renderizarPosts();
+        }
+    }
+
+    function curtirPost(id) {
+        const post = posts.find(p => p.id === id);
+        if (post) {
+            post.curtido = !post.curtido;
+            post.curtidas += post.curtido ? 1 : -1;
+            renderizarPosts();
+        }
+    }
+
+    function enviarComentario(id) {
+        const inputNome = document.getElementById(`nome-coment-${id}`);
+        const inputTexto = document.getElementById(`texto-coment-${id}`);
+
+        const texto = inputTexto.value.trim();
+        const nome = inputNome.value.trim() || "Visitante";
+
+        if (texto === "") return;
+
+        const post = posts.find(p => p.id === id);
+        if (post) {
+            post.comentarios.push({
+                autor: nome,
+                texto: texto
+            });
+            post.aberto = true;
+            renderizarPosts();
+        }
+    }
+
+    function filtrarPosts() {
+        renderizarPosts();
+    }
+
+    function alternarFiltros() {
+        const painel = document.getElementById("painel-filtros");
+        painel.classList.toggle("oculto");
+    }
+
+    function filtrarPorCategoria(categoria, botaoClicado) {
+        categoriaAtual = categoria;
+        document.querySelectorAll(".tag-filtro").forEach(btn => btn.classList.remove("selecionada"));
+        if (botaoClicado) botaoClicado.classList.add("selecionada");
+        renderizarPosts();
+    }
+
+    function recomendarConteudo() {
+        const assunto = document.getElementById("select-assunto").value;
+        const estado = document.getElementById("select-estado").value;
+        const feedback = document.getElementById("feedback-leitura");
+
+        categoriaAtual = assunto;
+        document.querySelectorAll(".tag-filtro").forEach(btn => btn.classList.remove("selecionada"));
+        renderizarPosts();
+
+        if (estado === "acalmar") {
+            feedback.innerText = "Filtramos leituras suaves para te ajudar a desacelerar agora 🌿";
+        } else if (estado === "conversar") {
+            feedback.innerText = "Veja os relatos abaixo ou clique em '+ Compartilhar minha experiência' para desabafar ♡";
+        } else {
+            feedback.innerText = "Mostrando conteúdos selecionados sobre esse assunto.";
+        }
+    }
+
+    function abrirModalNovoPost() {
+        document.getElementById("modal-novo-post").classList.remove("oculto");
+    }
+
+    function fecharModalNovoPost() {
+        document.getElementById("modal-novo-post").classList.add("oculto");
+    }
+
+    function adicionarNovoPost() {
+        const categoria = document.getElementById("novo-post-categoria").value;
+        const titulo = document.getElementById("novo-post-titulo").value.trim();
+        const texto = document.getElementById("novo-post-texto").value.trim();
+
+        if (titulo === "" || texto === "") {
+            alert("Por favor, preencha o título e o seu relato antes de publicar.");
+            return;
+        }
+
+        const configCategoria = {
+            ansiedade: { icone: "🌿", cor: "verde-oliva" },
+            autocuidado: { icone: "🌱", cor: "verde-claro" },
+            apoio: { icone: "♡", cor: "terracota" }
+        };
+
+        const novo = {
+            id: Date.now(),
+            categoria: categoria,
+            icone: configCategoria[categoria].icone,
+            corIcone: configCategoria[categoria].cor,
+            titulo: titulo,
+            subtitulo: texto.length > 95 ? texto.substring(0, 95) + "..." : texto,
+            conteudoCompleto: texto,
+            curtidas: 1,
+            curtido: true,
+            aberto: true,
+            comentarios: []
+        };
+
+        posts.unshift(novo);
+        categoriaAtual = "todos";
+        document.getElementById("novo-post-titulo").value = "";
+        document.getElementById("novo-post-texto").value = "";
+        fecharModalNovoPost();
+        renderizarPosts();
+    }
+
+    // Inicia mostrando os posts
+    renderizarPosts();
+</script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5ede4;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #2f4633;
+}
+
+/* Cabeçalho idêntico à página inicial */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #f1ebe3;
+    border-bottom: 1px solid #e3dad0;
+}
+
+header img {
+    border-radius: 20px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    background-color: #f1ebe3;
+    color: #2f4633;
+    padding: 14px 24px;
+    border-radius: 20px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+nav button:hover {
+    background-color: #e6ddd2;
+}
+
+nav button.ativo {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+.ajuda {
+    background-color: #c97b63;
+    color: white;
+}
+
+.ajuda:hover {
+    background-color: #b56850;
+}
+
+.login {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background-color: #c97b63;
+    color: white;
+    border: none;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+}
+
+.login:hover {
+    background-color: #b56850;
+}
+
+/* Topo da comunidade */
+.topo-comunidade {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 60px 30px 60px;
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.topo-texto {
+    max-width: 650px;
+}
+
+.topo-texto h1 {
+    font-size: 46px;
+    color: #2f4633;
+    margin: 0 0 15px 0;
+    font-weight: 600;
+}
+
+.topo-texto h1 span {
+    color: #c97b63;
+    font-size: 34px;
+}
+
+.topo-texto p {
+    font-size: 17px;
+    color: #5a5a5a;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.bolha-organica {
+    width: 220px;
+    height: 150px;
+    background-color: #dcd3c4;
+    border-radius: 55% 45% 60% 40% / 50% 60% 40% 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.bolha-organica .ramo {
+    font-size: 54px;
+    transform: translate(-20px, -15px);
+}
+
+.balao-conversa {
+    position: absolute;
+    bottom: 22px;
+    right: 30px;
+    background-color: #c97b63;
+    color: white;
+    padding: 8px 22px;
+    border-radius: 25px;
+    font-size: 18px;
+    letter-spacing: 2px;
+}
+
+/* Layout principal em 2 colunas */
+.conteudo-principal {
+    display: flex;
+    gap: 30px;
+    padding: 10px 60px 50px 60px;
+    max-width: 1320px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.coluna-esquerda {
+    flex: 1;
+}
+
+.coluna-direita {
+    width: 310px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* Barra de busca e botões */
+.barra-acoes {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.campo-busca {
+    flex: 1;
+    background-color: #fbf9f6;
+    border: 1px solid #dfd7cd;
+    border-radius: 25px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.campo-busca input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 15px;
+    color: #2f4633;
+    outline: none;
+}
+
+.btn-filtros {
+    background-color: #fbf9f6;
+    border: 1px solid #dfd7cd;
+    color: #2f4633;
+    padding: 12px 18px;
+    border-radius: 22px;
+    font-size: 14px;
+}
+
+.btn-compartilhar {
+    background-color: #5f6f52;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 22px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.btn-compartilhar:hover {
+    background-color: #4e5d44;
+}
+
+.painel-filtros {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+}
+
+.tag-filtro {
+    background-color: #fbf9f6;
+    border: 1px solid #d5ccc0;
+    padding: 8px 16px;
+    border-radius: 18px;
+    font-size: 13px;
+}
+
+.tag-filtro.selecionada {
+    background-color: #5f6f52;
+    color: white;
+    border-color: #5f6f52;
+}
+
+/* Cards de mensagens */
+.lista-posts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.card-post {
+    background-color: #fbf9f6;
+    border: 1px solid #e3dbd1;
+    border-radius: 20px;
+    padding: 18px 24px;
+    transition: 0.2s;
+}
+
+.card-post:hover {
+    border-color: #c5baa9;
+}
+
+.post-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    gap: 15px;
+}
+
+.post-esquerda {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icone-post {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.verde-claro {
+    background-color: #dfe7d5;
+    color: #4e5d44;
+}
+
+.verde-oliva {
+    background-color: #d3dec8;
+    color: #2f4633;
+}
+
+.terracota {
+    background-color: #d98268;
+    color: white;
+}
+
+.verde-suave {
+    background-color: #cfd8c3;
+    color: #4e5d44;
+}
+
+.post-textos h3 {
+    margin: 0 0 5px 0;
+    font-size: 17px;
+    color: #2f4633;
+}
+
+.post-textos p {
+    margin: 0;
+    font-size: 14px;
+    color: #6b6b6b;
+}
+
+.post-acoes {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.btn-acao {
+    background-color: transparent;
+    color: #6b6b6b;
+    padding: 8px 12px;
+    border-radius: 15px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-acao:hover {
+    background-color: #f0e9e0;
+}
+
+.btn-acao.curtido {
+    color: #c97b63;
+    font-weight: bold;
+}
+
+/* Área expandida de leitura e comentários */
+.post-expandido {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid #eae2d7;
+}
+
+.post-conteudo-completo p {
+    margin: 0 0 18px 0;
+    line-height: 1.6;
+    color: #3f3f3f;
+    font-size: 15px;
+    background-color: #f4eee6;
+    padding: 15px 18px;
+    border-radius: 14px;
+}
+
+.area-comentarios h4 {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    color: #4e5d44;
+}
+
+.lista-comentarios {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.item-comentario {
+    background-color: #f5ede4;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.item-comentario strong {
+    color: #2f4633;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.item-comentario p {
+    margin: 0;
+    color: #555;
+}
+
+.sem-comentarios {
+    font-size: 13px;
+    color: #777;
+    font-style: italic;
+}
+
+.form-comentario {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.input-nome-coment {
+    width: 160px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid #d5ccc0;
+    background-color: white;
+    font-size: 14px;
+}
+
+.input-texto-coment {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 1px solid #d5ccc0;
+    background-color: white;
+    font-size: 14px;
+}
+
+.form-comentario button {
+    background-color: #5f6f52;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 14px;
+    font-size: 14px;
+}
+
+/* Cards inferiores */
+.cards-inferiores {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card-chamada {
+    flex: 1;
+    background-color: #fbf9f6;
+    border: 1px solid #e3dbd1;
+    border-radius: 22px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.chamada-info h3 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    color: #2f4633;
+}
+
+.chamada-info p {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.4;
+}
+
+.chamada-info button {
+    background-color: #5f6f52;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.chamada-icone {
+    font-size: 46px;
+}
+
+/* Barra lateral direita */
+.box-lateral {
+    background-color: #fbf9f6;
+    border: 1px solid #e3dbd1;
+    border-radius: 22px;
+    padding: 24px;
+}
+
+.box-lateral h3 {
+    margin: 0 0 8px 0;
+    font-size: 19px;
+    color: #2f4633;
+}
+
+.box-lateral p {
+    margin: 0 0 16px 0;
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+}
+
+.box-lateral label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2f4633;
+    margin-bottom: 6px;
+}
+
+.box-lateral select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid #d5ccc0;
+    background-color: #fbf9f6;
+    color: #2f4633;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.btn-lateral {
+    width: 100%;
+    background-color: #5f6f52;
+    color: white;
+    padding: 12px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.btn-lateral:hover {
+    background-color: #4e5d44;
+}
+
+.feedback-leitura {
+    margin-top: 10px !important;
+    color: #4e5d44 !important;
+    font-weight: 500;
+}
+
+/* Pilares inferiores */
+.pilares {
+    display: flex;
+    justify-content: space-between;
+    padding: 25px 60px 45px 60px;
+    max-width: 1320px;
+    margin: 0 auto;
+    gap: 20px;
+}
+
+.pilar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icone-pilar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #dfe7d5;
+    color: #4e5d44;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.pilar h4 {
+    margin: 0 0 3px 0;
+    font-size: 13px;
+    color: #2f4633;
+}
+
+.pilar p {
+    margin: 0;
+    font-size: 12px;
+    color: #666;
+}
+
+/* Rodapé idêntico à página inicial */
+footer {
+    background-color: #2f4633;
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+}
+
+footer h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+footer p {
+    color: #d8d8d8;
+}
+
+.footer-links {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+}
+
+.direitos {
+    margin-top: 30px;
+    font-size: 14px;
+    color: #bdbdbd;
+}
+
+/* Modal de nova postagem */
+.modal-fundo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(47, 70, 51, 0.45);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-caixa {
+    background-color: #fbf9f6;
+    width: 90%;
+    max-width: 500px;
+    padding: 28px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.modal-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.modal-topo h3 {
+    margin: 0;
+    color: #2f4633;
+}
+
+.fechar-modal {
+    background: transparent;
+    padding: 5px 10px;
+    font-size: 18px;
+}
+
+.modal-caixa label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 12px 0 6px 0;
+}
+
+.modal-caixa input,
+.modal-caixa select,
+.modal-caixa textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid #d5ccc0;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-cancelar {
+    background-color: #ebe3d9;
+}
+
+.btn-publicar {
+    background-color: #5f6f52;
+    color: white;
+}
+
+.aviso-vazio {
+    background-color: #fbf9f6;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #666;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 950px) {
+    .conteudo-principal,
+    .topo-comunidade,
+    .cards-inferiores,
+    .pilares {
+        flex-direction: column;
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .coluna-direita {
+        width: 100%;
+    }
+
+    .barra-acoes {
+        flex-wrap: wrap;
+    }
+}
+</style>
 
 </body>
+
 </html>
