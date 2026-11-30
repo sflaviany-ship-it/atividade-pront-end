@@ -18,8 +18,8 @@
     <nav>
         <button onclick="inicio()">Início</button>
         <button onclick="mensagens()">Mensagens</button>
-        <button>Apoio</button>
-        <button>Sobre</button>
+        <button onclick="apoio()">Apoio</button>
+        <button onclick="Sobre()">Sobre</button>
         <button class="ajuda">Preciso de ajuda ♡</button>
         <button onclick="login()" class="login">☺</button>
     </nav>
@@ -150,7 +150,36 @@
             </h3>
 
         </div>
+        <script>
 
+            const mensagensOriginais = [
+              "Mensagem 1: Bem-vindo ao nosso site!",
+              "Mensagem 2: Aproveite as novidades de hoje.",
+              "Mensagem 3: Você sabia que o café ajuda no foco?",
+              "Mensagem 4: Continue praticando programação!",
+              "Mensagem 5: Volte sempre que precisar."
+            ];
+        
+            let mensagensDisponiveis = [...mensagensOriginais];
+        
+            const elementoTexto = document.getElementById("texto-mensagem");
+            const botao = document.getElementById("btn-mudar");
+        
+            botao.addEventListener("click", function() {
+              // Se todas já foram exibidas, reinicia a lista (ou você pode desativar o botão)
+              if (mensagensDisponiveis.length === 0) {
+                mensagensDisponiveis = [...mensagensOriginais];
+              }
+        
+              const indiceAleatorio = Math.floor(Math.random() * mensagensDisponiveis.length);
+        
+              const mensagemEscolhida = mensagensDisponiveis.splice(indiceAleatorio, 1)[0];
+        
+              elementoTexto.textContent = mensagemEscolhida;
+            });
+          </script>
+        
+                
     </div>
 
     <button>
@@ -283,6 +312,12 @@
     }
     function login(){
         window.location.href = "login.html"
+    }
+    function apoio(){
+        window.location.href = "paginadeapoio.html"
+    }
+    function Sobre(){
+        window.location.href = "paginasobre.html"
     }
 
     function irpara(link){
