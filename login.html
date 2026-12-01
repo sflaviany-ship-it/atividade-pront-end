@@ -3,84 +3,80 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CalmaMente - Login</title>
+    <title>CalmaMente - Acesso</title>
     <style>
-        * {
+    
+      {
             box-sizing: border-box;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
         }
 
         body {
             background-color: #f6efe6;
-            margin: 0;
-            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            padding: 20px;
+            color: #4a5343;
         }
-
-
-        .desktop-container {
-            width: 100%;
-            max-width: 1100px;
-            height: 85vh;
-            min-height: 620px;
-            border-radius: 16px;
-            padding: 35px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
-        }
-
 
         .login-card {
             width: 100%;
-            max-width: 340px;
             background: #ffffff;
-            padding: 35px 25px;
-            border-radius: 16px;
-            border: 1px solid #ebdccb;
+            padding: 44px 36px;
+            border-radius: 20px;
+            border: 1px solid #e6d7c6;
+            box-shadow: 0 10px 30px rgba(74, 83, 67, 0.06);
             text-align: center;
         }
 
-
-        .brand-logo-center {
-            margin-bottom: 20px;
+        .brand-logo {
             display: flex;
+            align-items: center;
             justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
         }
 
-        .brand-logo-center img {
-            height: 42px; 
-            display: block;
+        .brand-logo span {
+            font-size: 24px;
+            font-weight: 700;
+            color: #4a5343;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-logo span strong {
+            color: #e8836b;
+            font-weight: 700;
         }
 
         .login-card h2 {
-            color: #595f51; 
-            font-size: 19px;
-            font-weight: 600;
-            margin: 0 0 6px 0;
+            color: #3f4739;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
         }
 
         .login-card .subtitle {
-            color: #9c9c9c;
-            font-size: 11px;
-            margin: 0 0 25px 0;
+            color: #7c8276;
+            font-size: 15px;
+            margin-bottom: 28px;
         }
 
         .input-group {
-            margin-bottom: 14px;
+            margin-bottom: 18px;
             text-align: left;
         }
 
         .input-group label {
             display: block;
-            font-size: 12px;
-            color: #6d7366;
-            margin-bottom: 5px;
-            font-weight: 500;
+            font-size: 14px;
+            color: #4a5343;
+            margin-bottom: 7px;
+            font-weight: 600;
         }
 
         .input-wrapper {
@@ -89,143 +85,324 @@
             align-items: center;
         }
 
-        .input-wrapper .icon {
+        .input-wrapper svg {
             position: absolute;
-            left: 12px;
-            font-size: 12px;
-            color: #a3a3a3;
-            user-select: none;
+            left: 14px;
+            width: 18px;
+            height: 18px;
+            color: #9ba195;
+            pointer-events: none;
         }
 
         .input-wrapper input {
             width: 100%;
-            padding: 10px 10px 10px 32px;
-            border: 1px solid #e3d3c4;
-            border-radius: 8px;
-            font-size: 13px;
+            padding: 13px 14px 13px 42px;
+            border: 1.5px solid #e3d3c4;
+            border-radius: 10px;
+            font-size: 15px;
             background-color: #fdfcf9;
-            color: #444;
+            color: #333;
             outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .input-wrapper input::placeholder {
-            color: #c2beba;
+            color: #b5b2ad;
         }
 
         .input-wrapper input:focus {
-            border-color: #f39782;
+            border-color: #e8836b;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(232, 131, 107, 0.15);
         }
-
 
         .forgot-password {
             text-align: right;
-            margin-top: 4px;
-            margin-bottom: 22px;
+            margin-top: -6px;
+            margin-bottom: 24px;
         }
 
         .forgot-password a {
-            color: #f6947e;
-            font-size: 10px;
+            color: #d96b52;
+            font-size: 13px;
+            font-weight: 500;
             text-decoration: none;
         }
 
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
 
         .btn-submit {
             width: 100%;
-            padding: 11px;
-            background-color: #f49681;
-            color: white;
+            padding: 14px;
+            background-color: #e8836b;
+            color: #ffffff;
             border: none;
-            border-radius: 8px;
-            font-size: 12px;
+            border-radius: 10px;
+            font-size: 16px;
             font-weight: 600;
             cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
         }
 
         .btn-submit:hover {
-            background-color: #e28570;
+            background-color: #d97159;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.99);
         }
 
         .divider {
+            display: flex;
+            align-items: center;
             text-align: center;
-            margin: 12px 0;
-            font-size: 10px;
-            color: #b8b8b8;
+            margin: 20px 0;
+            font-size: 13px;
+            color: #9ba195;
         }
 
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #ebe0d5;
+        }
+
+        .divider:not(:empty)::before {
+            margin-right: 12px;
+        }
+
+        .divider:not(:empty)::after {
+            margin-left: 12px;
+        }
 
         .btn-google {
             width: 100%;
-            padding: 10px;
+            padding: 13px;
             background-color: #ffffff;
-            color: #f49681;
-            border: 1px solid #e3d3c4;
-            border-radius: 8px;
-            font-size: 12px;
+            color: #4a5343;
+            border: 1.5px solid #e3d3c4;
+            border-radius: 10px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 8px;
+            gap: 10px;
+            transition: background-color 0.2s, border-color 0.2s;
         }
 
         .btn-google:hover {
-            background-color: #fdfcf9;
+            background-color: #faf6f1;
+            border-color: #d4c0ae;
         }
 
-      
-        .google-icon {
-            font-weight: bold;
-            font-family: "Georgia", serif;
-            font-size: 13px;
+        .toggle-mode {
+            margin-top: 24px;
+            font-size: 14px;
+            color: #6d7366;
+        }
+
+        .toggle-mode button {
+            background: none;
+            border: none;
+            color: #d96b52;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+            margin-left: 4px;
+        }
+
+        .feedback-msg {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .feedback-msg.success {
+            background-color: #e6f4ea;
+            color: #1e7e34;
+            display: block;
+        }
+
+        .feedback-msg.error {
+            background-color: #fce8e6;
+            color: #c5221f;
+            display: block;
         }
     </style>
 </head>
 <body>
 
-    
-    <div class="desktop-container">
+    <div class="login-card">
         
-        <div class="login-card">
-            
-            <div class="brand-logo-center">
-                <img src="https://i.imgur.com/VC44zJJ.png" alt="CalmaMente Logo">
-            </div>
-
-            <h2>Bem-vindo de volta!</h2>
-            <div class="subtitle">Faça login para continuar</div>
-
-            <div class="input-group">
-                <label>E-mail</label>
-                <div class="input-wrapper">
-                    <span class="icon">✉</span>
-                    <input type="email" placeholder="Digite seu e-mail">
-                </div>
-            </div>
-
-            <div class="input-group">
-                <label>Senha</label>
-                <div class="input-wrapper">
-                    <span class="icon">🔒</span>
-                    <input type="password" placeholder="Digite sua senha">
-                </div>
-            </div>
-
-            <div class="forgot-password">
-                <a href="#">Esqueci minha senha</a>
-            </div>
-
-            <button class="btn-submit">Entrar</button>
-
-            <div class="divider">ou</div>
-
-            <button class="btn-google">
-                <span class="google-icon">G</span> Continuar com Google
-            </button>
+        <div class="brand-logo">
+            <svg width="38" height="38" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="40" height="40" rx="12" fill="#f6efe6"/>
+                <path d="M20 9C14.5 9 10 13.5 10 19C10 24.5 14.5 29 20 29C22.5 29 24.8 28.1 26.5 26.5C23.5 26.2 21 23.6 21 20.5C21 17.2 23.7 14.5 27 14.5C27.5 14.5 28 14.6 28.5 14.7C26.9 11.3 23.7 9 20 9Z" fill="#e8836b"/>
+                <path d="M28 18C25.2 18 23 20.2 23 23C23 25.8 25.2 28 28 28C30.8 28 33 25.8 33 23C33 20.2 30.8 18 28 18Z" fill="#7c9070" fill-opacity="0.85"/>
+            </svg>
+            <span>Calma<strong>Mente</strong></span>
         </div>
 
+        <h2 id="form-title">Bem-vindo de volta!</h2>
+        <div class="subtitle" id="form-subtitle">Faça login para continuar sua jornada</div>
+
+        <form id="auth-form">
+            <div class="input-group" id="name-group" style="display: none;">
+                <label for="name">Nome completo</label>
+                <div class="input-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <input type="text" id="name" placeholder="Como gostaria de ser chamado?">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="email">E-mail</label>
+                <div class="input-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                        <polyline points="22,6 12,13 2,6"></polyline>
+                    </svg>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="password">Senha</label>
+                <div class="input-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+            </div>
+
+            <div class="forgot-password" id="forgot-container">
+                <a href="#" onclick="recuperarSenha(event)">Esqueci minha senha</a>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submit-btn">Entrar</button>
+        </form>
+
+        <div id="feedback" class="feedback-msg"></div>
+
+        <div class="divider">ou</div>
+
+        <button type="button" class="btn-google" onclick="loginComGoogle()">
+            <svg width="20" height="20" viewBox="0 0 48 48">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            Continuar com Google
+        </button>
+
+        <div class="toggle-mode">
+            <span id="toggle-text">Ainda não tem uma conta?</span>
+            <button type="button" id="toggle-btn" onclick="alternarModo()">Criar conta</button>
+        </div>
     </div>
+
+    <script>
+        let modoCadastro = false;
+
+        function alternarModo() {
+            modoCadastro = !modoCadastro;
+            const title = document.getElementById('form-title');
+            const subtitle = document.getElementById('form-subtitle');
+            const nameGroup = document.getElementById('name-group');
+            const forgotContainer = document.getElementById('forgot-container');
+            const submitBtn = document.getElementById('submit-btn');
+            const toggleText = document.getElementById('toggle-text');
+            const toggleBtn = document.getElementById('toggle-btn');
+            const feedback = document.getElementById('feedback');
+
+            feedback.style.display = 'none';
+
+            if (modoCadastro) {
+                title.textContent = 'Crie sua conta';
+                subtitle.textContent = 'Comece a cuidar da sua mente hoje';
+                nameGroup.style.display = 'block';
+                document.getElementById('name').required = true;
+                forgotContainer.style.display = 'none';
+                submitBtn.textContent = 'Cadastrar';
+                toggleText.textContent = 'Já possui uma conta?';
+                toggleBtn.textContent = 'Fazer login';
+            } else {
+                title.textContent = 'Bem-vindo de volta!';
+                subtitle.textContent = 'Faça login para continuar sua jornada';
+                nameGroup.style.display = 'none';
+                document.getElementById('name').required = false;
+                forgotContainer.style.display = 'block';
+                submitBtn.textContent = 'Entrar';
+                toggleText.textContent = 'Ainda não tem uma conta?';
+                toggleBtn.textContent = 'Criar conta';
+            }
+        }
+
+        document.getElementById('auth-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const name = document.getElementById('name').value;
+            const feedback = document.getElementById('feedback');
+
+            if (modoCadastro) {
+                const usuario = { name, email, password };
+                localStorage.setItem('calmaMenteUser_' + email, JSON.stringify(usuario));
+                feedback.className = 'feedback-msg success';
+                feedback.textContent = `Conta criada com sucesso para ${name}! Você já pode entrar.`;
+                setTimeout(() => alternarModo(), 1500);
+            } else {
+                const dadosSalvos = localStorage.getItem('calmaMenteUser_' + email);
+                if (dadosSalvos) {
+                    const usuario = JSON.parse(dadosSalvos);
+                    if (usuario.password === password) {
+                        feedback.className = 'feedback-msg success';
+                        feedback.textContent = `Login realizado! Bem-vindo(a), ${usuario.name || email}.`;
+                        
+                    } else {
+                        feedback.className = 'feedback-msg error';
+                        feedback.textContent = 'Senha incorreta. Tente novamente.';
+                    }
+                } else {
+                    feedback.className = 'feedback-msg error';
+                    feedback.textContent = 'E-mail não encontrado. Clique em "Criar conta" abaixo.';
+                }
+            }
+        });
+
+        function loginComGoogle() {
+            const feedback = document.getElementById('feedback');
+            feedback.className = 'feedback-msg success';
+            feedback.textContent = 'Iniciando autenticação com o Google...';
+            
+
+        function recuperarSenha(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const feedback = document.getElementById('feedback');
+            if (!email) {
+                feedback.className = 'feedback-msg error';
+                feedback.textContent = 'Digite seu e-mail no campo acima para recuperar a senha.';
+                return;
+            }
+            feedback.className = 'feedback-msg success';
+            feedback.textContent = `Se ${email} estiver cadastrado, enviamos um link de redefinição.`;
+        }
+    </script>
 
 </body>
 </html>
